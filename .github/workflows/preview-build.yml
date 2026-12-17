@@ -28,8 +28,8 @@ jobs:
 
       - name: Package the preview
         run: |
-          mkdir preview
-          cp -r dist preview/site
+          mkdir -p preview/site
+          cp -R dist/. preview/site/
           echo "${{ github.event.pull_request.number }}" > preview/pr-number
 
       - uses: actions/upload-artifact@v7
